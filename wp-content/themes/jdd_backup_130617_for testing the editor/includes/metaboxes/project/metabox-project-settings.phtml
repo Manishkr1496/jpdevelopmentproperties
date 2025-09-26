@@ -1,0 +1,19 @@
+<?php wp_nonce_field('save_project_settings', 'nonce_save_project_settings'); ?>
+<p>Project Location:</p>
+<div style="float: left; width: 45%;">
+    <p><small>Longitude:</small></p>
+    <input type="text" name="project_location_longitude" value="<?php echo get_post_meta($post->ID, 'project_location_longitude', true) ?>" style="width: 100%;" />
+</div>
+<div style="float: right; width: 45%">
+    <p><small>Latitude:</small></p>
+    <input type="text" name="project_location_latitude" value="<?php echo get_post_meta($post->ID, 'project_location_latitude', true) ?>" style="width: 100%;" />
+</div>
+<div style="clear: both;"></div>
+<br /><br />
+<hr />
+<p>Project Address:</p>
+<textarea name="project_address" style="width: 100%; height: 75px"><?php echo get_post_meta($post->ID, 'project_address', true) ?></textarea>
+<br /><br />
+<hr />
+<p>Project Sub Line:</p>
+<textarea name="project_sub_line" style="width: 100%; height: 75px"><?php echo get_post_meta($post->ID, 'project_sub_line', true) ?></textarea>

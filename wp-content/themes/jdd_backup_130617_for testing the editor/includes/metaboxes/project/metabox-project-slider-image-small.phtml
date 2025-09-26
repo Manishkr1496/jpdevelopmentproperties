@@ -1,0 +1,32 @@
+<?php wp_nonce_field('save_slider_image', 'nonce_save_slider_image') ?>
+<?php 
+    $slideImage = get_post_meta($post->ID, 'silder_image_small', true);
+    $slideImageURL = wp_get_attachment_image_url($slideImage); 
+?>
+<input type="hidden" name="silder_image_small" value="<?php echo $slideImage ?>" />
+<img id="SliderImage" alt="" src="<?php echo (empty($slideImageURL) ? 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' : $projectLogoURL)  ?>" style="max-width: 100%;" />
+<p>
+    <a id="linkAddSliderImage" href="javascript: void(0);" onclick="setSlideImage(this)" style="<?php if(!empty($slideImage)): ?>display: none;<?php endif; ?>">Set Image</a>
+    <a id="linkDelSliderImage" href="javascript: void(0);" onclick="removeSlideImage()" style="<?php if(empty($slideImage)): ?>display: none;<?php endif; ?>">Remove Image</a>
+</p>
+<script>
+    function setSlideImage(e){
+        var original_attachment = wp.media.editor.send.attachment; 
+        wp.media.editor.send.attachment = function(props, attachment){
+             if(attachment.sizes.full){
+                jQuery('input[name=silder_image_small]').val(attachment.id);
+                jQuery('#SliderImage').attr('src', attachment.sizes.full.url);
+                jQuery('#linkAddSliderImage').css({display: 'none'});
+                jQuery('#linkDelSliderImage').css({display: 'inline'});
+             }  
+             wp.media.editor.send.attachment = original_attachment;
+        }
+        wp.media.editor.open();
+    }
+    function removeSlideImage(){
+        jQuery('#SliderImage').attr('src', 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7');
+        jQuery('input[name=silder_image_small]').val('');
+        jQuery('#linkAddSliderImage').css({display: 'inline'});
+        jQuery('#linkDelSliderImage').css({display: 'none'});
+    }
+</script>

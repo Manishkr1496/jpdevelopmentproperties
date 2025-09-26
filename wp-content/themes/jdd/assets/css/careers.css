@@ -1,0 +1,145 @@
+/*Career Page CSSs*/
+#carrers-hero-section{
+    width: 100%;
+}
+.carrers-hero-section-back{
+    min-height: 250px;
+}
+.careers-hero-section-back-overlay{
+    width: 100%;
+    min-height: 250px;
+    background-color: rgba(255,255,255,0.70);
+}
+.careers-hero-section-content-box-wrapper{
+    width: 100%;
+    min-height: 250px;
+    position: relative;
+}
+.careers-hero-section-content-box{
+    position: absolute;
+    width: 100%;
+    left: 0;
+    right: 0;
+    bottom: 25%;
+}
+
+#corporate-and-sales-office-section{
+    width: 100%;
+    padding-top: 60px;
+    padding-bottom: 150px;
+}
+.job-item-box .desc-box{
+    width: 100%;
+    padding: 40px 20px 60px 20px;
+    border: 1px solid #ccc;   
+}
+.remove-desc-btn{
+    font-size: 24px;
+    color: #bbb;
+    cursor: pointer;
+}
+.job-desc-list-box{
+    font-size: 16px;
+    color: #202020;   
+    max-width: 718px;
+    padding-left: 25px; 
+}
+.job-desc-list-box > li{
+    font-size: 16px;
+    color: #1F1F1F;
+    margin-bottom: 5px;
+    padding-left: 6px;
+}
+.social-list-box{
+    margin: 0;
+    padding: 0;
+}
+.social-list-box > li{
+    display: inline-block;
+    padding-right: 25px;
+}
+.social-list-box > li > a{
+    color: #202020;
+}
+.social-list-box > li a:hover, .social-list-box > li > a:active, .social-list-box > li > a:focus{
+    color: #202020;
+}
+.sumbit-your-resume-btn{
+    width: 237px;
+    height: 56px;
+    background-color: #B18502;
+    color: #fff;
+    font-size: 16px;
+    padding-top: 16px;
+    border-radius: 0;
+    margin-top: 20px;
+}
+.sumbit-your-resume-btn:hover, .sumbit-your-resume-btn:active, .sumbit-your-resume-btn:focus{
+    color: #fff;
+}
+.job-item-box .header-box{
+    width: 100%;
+    padding: 25px 20px 25px 20px;
+    border: 1px solid #ccc;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+.view-job-btn{
+    width: 173px;
+    height: 56px;
+    background-color: #212121;
+    color: #fff;
+    padding-top: 16px; 
+    font-size: 16px;
+    border-radius: 0;
+}
+.view-job-btn:hover, .view-job-btn:active, .view-job-btn:focus{
+    color: #fff;
+}
+.header-social-list-box{
+    margin: 0;
+    padding: 0;
+    text-align: right;
+    padding-top: 20px;
+}
+.header-social-list-box > li{
+    display: inline-block;
+    padding-left: 20px;
+}
+.header-social-list-box > li > a{
+    color: #202020;
+}
+
+
+
+
+@media(max-width: 767px){
+    .careers-hero-section-content-box{
+        bottom: 8%;
+    }
+    .careers-hero-section-content-box-wrapper{
+        min-height: 335px;
+    }
+    .header-social-list-box{
+        text-align: center;
+        padding-bottom: 15px;
+    }
+}
+@media(min-width: 768px) and (max-width: 990px){ 
+    .header-social-list-box > li{
+        padding-left: 14px;
+    }
+    .view-job-btn{
+        width: 128px;
+    }
+    .sectionHeading h2{
+        font-size: 18px;
+    }
+}
+@media(min-width: 991px) and (max-width: 1199px){ 
+    
+}
+@media(min-width: 1200px){ 
+    
+}
+

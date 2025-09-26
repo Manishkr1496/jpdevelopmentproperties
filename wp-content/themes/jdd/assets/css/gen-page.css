@@ -1,0 +1,79 @@
+/*Contact Us Page CSSs*/
+#gen-page-hero-section{
+    width: 100%;
+}
+.gen-page-hero-section-back{
+    min-height: 145px;
+}
+#page-content-section{
+    width: 100%;
+    padding-top: 60px;
+    padding-bottom: 150px;
+}
+#page-content-section .page-meta{
+    padding-top: 5px;
+}
+#page-content-section .details{
+    color: #202020;
+    padding-top: 20px;
+}
+
+#subscriber-form-section{
+    width: 100%;
+}
+.subscriber-section-back{
+    min-height: 300px;
+}
+.subscribe-section-overlay{
+    width: 100%;
+    min-height: 300px;
+    background-color: rgba(51,51,51,0.80);
+}
+.subscriber-form-wrapper{
+    padding-top: 55px;
+    padding-bottom: 20px;
+    max-width: 972px;
+    margin: 0 auto;
+}
+.subscriber-form-wrapper .form-control{
+    height: 56px;
+    border-radius: 0;
+    font-size: 16px;
+}
+.subscriber-form-submit-btn{
+    width: 173px;
+    height: 56px;
+    background-color: #212121;
+    border-radius: 0;
+    font-size: 16px;
+    color: #fff;
+    padding-top: 8px;
+    margin-bottom: 4px;
+}
+.subscriber-form-submit-btn:hover, .subscriber-form-submit-btn:active, .subscriber-form-submit-btn:focus{
+    color: #fff;
+}
+
+@media(max-width: 767px){
+    #page-content-section{
+        padding-top: 40px;
+        padding-bottom: 50px;
+    }
+    .subscriber-form-wrapper .form-control{
+        height: 40px;
+    }
+    
+}
+@media(min-width: 768px) and (max-width: 990px){ 
+    #page-content-section{
+        padding-top: 40px;
+        padding-bottom: 55px;
+    }
+}
+@media(min-width: 991px) and (max-width: 1199px){ 
+    
+}
+@media(min-width: 1200px){ 
+    
+}
+

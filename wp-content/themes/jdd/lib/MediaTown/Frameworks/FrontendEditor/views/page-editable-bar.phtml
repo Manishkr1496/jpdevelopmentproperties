@@ -1,0 +1,89 @@
+<style scoped="">
+    .cms-editable-list{
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .cms-editable-list li{
+        display: block;
+        border-radius: 5px;
+        background: #555;
+        padding: 10px;
+        margin-bottom: 5px;
+        color: #eee;
+		transition: all ease 100ms;
+		border: solid 1px #555;
+    }
+	.cms-editable-list li:hover{
+		background: #444;
+		color: #fff;
+		border: solid 1px #666;
+	}
+	.cms-page-creator-header{
+		padding: 10px;					  
+		border-radius: 5px;							
+	}
+</style>
+<div id="cms-editable-bar" style="position: fixed; top: 0; left: 0; height: 100%; width: 250px; background: #666; color: #fff; z-index: 1010; overflow: auto;">
+    <div id="cms-editable-bar-wrapper" style="padding: 0 5px 45px 5px; min-height: 1000px;">
+        <h3 class="cms-page-creator-header">
+            <i class="fa fa-cubes"></i> Blocks
+            <button type="button" class="pull-right" style="background: none; color: rgba(255, 255, 255, 0.3); font-size: 20px; border: none;" onclick="$('#cms-editable-bar').animate({left: 0});"><i class="fa fa-times-circle"></i></button>
+        </h3>
+		<?php if(count($this->_categories) > 0): ?>
+        <div class="panel-group" id="editableAccordion">
+            <?php $counter = 0; foreach($this->_categories as $catEntry): $catEntry = (object)$catEntry; ?>
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        <a role="button" data-toggle="collapse" data-parent="#editableAccordion" href="#collapse<?php echo $counter ?>">
+                            <?php echo $catEntry->caption ?>
+                        </a>
+                    </h4>
+                </div>
+                <div id="collapse<?php echo $counter ?>" class="panel-collapse collapse <?php if($counter == 0): ?>in<?php endif; ?>">
+                    <div class="panel-body">
+                        <ul class="cms-editable-list">
+		                    <?php $nameCounter = 1; foreach($this->_editables as $id => $entry): ?>
+                                <?php if($catEntry->id == $entry->category): ?>
+                                <li>
+				                    <?php if(!empty($entry->image)): ?>
+                                        <img alt="" src="<?php echo $entry->image ?>" style="border: solid 10px #fff; border-radius: 5px; margin-bottom: 5px" class="img-responsive" />
+				                    <?php endif; ?>
+                                    <p><i class="fa fa-cube"></i> <?php echo $entry->caption.' #'.$nameCounter; ?></p>
+                                    <p><small><small><?php echo $entry->description ?></small></small></p>
+                                    <div class="text-left">
+                                        <button type="button" class="btn btn-xs btn-default" data-loading-text="<i class='fa fa-cog fa-spin'></i> Please wait" onclick="CMSPageHandler.addNewEditable('<?php echo $this->page->getId() ?>', '<?php echo $id ?>', '<?php echo htmlentities($entry->caption) ?>')"><i class="fa fa-plus"></i> Block</button>
+                                    </div>
+                                </li>
+                                <?php $nameCounter++; endif; ?>
+		                    <?php endforeach; ?>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <?php $counter++; endforeach; ?>
+        </div>
+        <?php else: ?>
+            <ul class="cms-editable-list">
+            <?php foreach($this->_editables as $id => $entry): ?>
+                <li>
+                    <?php if(!empty($entry->image)): ?>
+                    <img alt="" src="<?php echo $entry->image ?>" style="border: solid 10px #fff; border-radius: 5px; margin-bottom: 5px" class="img-responsive" />
+                    <?php endif; ?>
+                    <p><i class="fa fa-cube"></i> <?php echo $entry->caption ?></p>
+                    <p><small><small><?php echo $entry->description ?></small></small></p>
+                    <div class="text-left">
+                        <button type="button" class="btn btn-xs btn-default" data-loading-text="<i class='fa fa-cog fa-spin'></i> Please wait" onclick="CMSPageHandler.addNewEditable('<?php echo $this->page->getId() ?>', '<?php echo $id ?>', '<?php echo htmlentities($entry->caption) ?>')"><i class="fa fa-plus"></i> Block</button>
+                    </div>
+                </li>
+            <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>			   
+    </div>
+</div>
+<script>
+	$(document).ready(function(){
+		$('#cms-editable-bar').niceScroll();
+	});
+</script>

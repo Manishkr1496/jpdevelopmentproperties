@@ -1,0 +1,186 @@
+/*News And Updates CSSs*/
+#news-and-updates-filter-section{
+    width: 100%;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    background-color: #ddd;  
+}
+.filter-list-box{
+    margin: 0;
+    padding: 0;
+}
+.filter-list-box li{
+    display: inline-block;
+    padding-right: 25px;
+    vertical-align: middle;
+}
+.filter-list-box li a{
+    font-size: 16px;
+    color: #878787;
+}
+.filter-list-box li a:hover, .filter-list-box li a:active, .filter-list-box li a:focus{
+    color: #000;
+    text-decoration: none;
+}
+.filter-list-box li a.active{
+    color: #000;
+}
+
+#news-and-updates-list-section{
+    width: 100%;
+    padding-top: 60px;
+    padding-bottom: 150px; 
+}
+.news-and-updates-list-box{
+    margin: 0;
+    padding: 0;
+    padding-bottom: 110px;
+}
+.news-and-updates-list-box li{
+    display: inline-block;
+    width: 49.5%;
+    vertical-align: top;
+    margin-bottom: 25px;
+}
+.news-and-updates-item-box{
+    margin: 7px;
+}
+.news-and-updates-item-box .news-image-box{
+    height: 290px;
+    margin-bottom: 20px;
+}
+.news-and-updates-item-box .title{
+    font-size: 24px;
+    color: #212121;
+}
+.news-and-updates-item-box .title:hover, .news-and-updates-item-box .title:active, .news-and-updates-item-box .title:focus{
+    color: #212121;
+}
+.news-and-updates-item-box .desc{
+    padding-top: 10px;
+    padding-bottom: 20px;
+    font-size: 16px;
+    color: #1F1F1F;
+}
+.news-and-updates-item-box .read-more-link{
+    font-size: 16px;
+    color: #D2C08B;
+}
+.news-and-updates-item-box .read-more-link:hover, .news-and-updates-item-box .read-more-link:active, .news-and-updates-item-box .read-more-link:focus{
+    color: #D2C08B;
+}
+.pagination-list-box{
+    margin: 0;
+    padding: 0;
+}
+.pagination-list-box li{
+    display: inline-block;
+    padding-left: 3px;
+    padding-right: 3px;
+    vertical-align: middle;
+}
+.pagination-list-box li a{
+    display: block;
+    padding: 3px 12px;
+    text-align: center;
+    color: #333;
+    font-size: 24px;
+}
+.pagination-list-box li a:hover, .pagination-list-box li a:active, .pagination-list-box li a:focus{
+    text-decoration: none;
+    background-color: #f1f1f1;
+}
+.pagination-list-box li a.active{
+    background-color: #ddd;
+}
+/*Inner Page CSSs*/
+#news-and-updates-inner-hero-section{
+    width: 100%;
+}
+.news-and-updates-section-back {
+    min-height: 400px;
+}
+
+#news-and-updates-details-section{
+    width: 100%;
+    padding-top: 50px;
+    padding-bottom: 150px;
+}
+.news-and-updates-details-box .post-meta{
+    font-size: 16px;
+    padding-top: 7px;
+    padding-bottom: 20px;
+}
+.news-and-updates-details-box .desc{
+    font-size: 16px;
+    color: #1F1F1F;
+    padding-bottom: 130px;
+}
+.news-and-updates-details-box .desc p{
+    margin-bottom: 25px;
+}
+.back-to-news-and-updates-link{
+    color: #B18302;
+}
+.back-to-news-and-updates-link:hover, .back-to-news-and-updates-link:active, .back-to-news-and-updates-link:focus{
+    color: #B18302;
+}
+
+@media(max-width: 767px){
+    .filter-list-box li{
+        padding-right: 10px;
+    }
+    .filter-list-box li a{
+        font-size: 12px;
+    }
+    #news-and-updates-list-section{
+        padding-top: 40px;
+        padding-bottom: 50px;
+    }
+    .news-and-updates-list-box li{
+        width: 100%;
+    }
+    .news-and-updates-item-box .title{
+        font-size: 18px;
+    }
+    .news-and-updates-list-box{
+        padding-bottom: 15px;
+    }
+    .pagination-list-box li a{
+        font-size: 18px;
+    }
+    .news-and-updates-section-back {
+        min-height: 150px;
+    }
+    #news-and-updates-details-section{
+        padding-bottom: 50px;
+    }
+    .news-and-updates-details-box .desc{
+        padding-bottom: 40px;
+    }
+}
+@media(min-width: 768px) and (max-width: 990px){ 
+    .news-and-updates-list-box{
+        padding-bottom: 40px;
+    }
+    #news-and-updates-list-section{
+        padding-top: 40px;
+        padding-bottom: 70px;
+    }
+    .news-and-updates-section-back {
+        min-height: 200px;
+    }
+    #news-and-updates-details-section{
+        padding-bottom: 80px;
+    }
+    .news-and-updates-details-box .desc{
+        padding-bottom: 80px;
+    }
+}
+@media(min-width: 991px) and (max-width: 1199px){ 
+    
+}
+@media(min-width: 1200px){ 
+    
+}
+

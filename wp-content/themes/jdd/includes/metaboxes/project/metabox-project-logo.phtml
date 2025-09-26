@@ -1,0 +1,32 @@
+<?php wp_nonce_field('save_project_logo', 'nonce_save_project_logo') ?>
+<?php 
+    $projectLogo = get_post_meta($post->ID, 'project_logo', true);
+    $projectLogoURL = wp_get_attachment_image_url($projectLogo); 
+?>
+<input type="hidden" name="project_logo" value="<?php echo $projectLogo ?>" />
+<img id="projectlogo" alt="" src="<?php echo (empty($projectLogoURL) ? 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' : $projectLogoURL)  ?>" style="max-width: 100%;" />
+<p>
+    <a id="linkAddProjectLogo" href="javascript: void(0);" onclick="setProjectLogo(this)" style="<?php if(!empty($projectLogo)): ?>display: none;<?php endif; ?>">Set Project Logo</a>
+    <a id="linkDelProjectLogo" href="javascript: void(0);" onclick="removeProjectLogo()" style="<?php if(empty($projectLogo)): ?>display: none;<?php endif; ?>">Remove Project Logo</a>
+</p>
+<script>
+    function setProjectLogo(e){
+        var original_attachment = wp.media.editor.send.attachment; 
+        wp.media.editor.send.attachment = function(props, attachment){
+             if(attachment.sizes.full){
+                jQuery('input[name=project_logo]').val(attachment.id);
+                jQuery('#projectlogo').attr('src', attachment.sizes.full.url);
+                jQuery('#linkAddProjectLogo').css({display: 'none'});
+                jQuery('#linkDelProjectLogo').css({display: 'inline'});
+             }  
+             wp.media.editor.send.attachment = original_attachment;
+        }
+        wp.media.editor.open();
+    }
+    function removeProjectLogo(){
+        jQuery('#projectlogo').attr('src', 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7');
+        jQuery('input[name=project_logo]').val('');
+        jQuery('#linkAddProjectLogo').css({display: 'inline'});
+        jQuery('#linkDelProjectLogo').css({display: 'none'});
+    }
+</script>

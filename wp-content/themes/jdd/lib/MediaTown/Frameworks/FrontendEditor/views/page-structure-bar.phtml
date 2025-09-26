@@ -1,0 +1,73 @@
+<div id="cms-page-structure-bar" style="position: fixed; top: 0; left: 0; height: 100%; width: 250px; background: #485058; color: #fff; z-index: 1011; overflow: auto;">
+    <div id="cms-page-structure-bar-wrapper" style="padding: 0 5px 45px 5px;">
+        <h3 class="cms-page-creator-header"><i class="fa fa-cubes"></i> Page Builder</h3>
+	    <?php
+            $editables = $this->_layout->getEditables();
+            if(count($editables) > 0):
+	    ?>
+        <ul id="list-cms-page-structure" class="cms-editable-list" style="padding: 10px; background-color: rgba(0, 0, 0, 0.3); border-radius: 5px;">
+            <?php foreach( $editables as $index => $entry ): if($this->page->hasEditableById($entry->editableId) === false) continue; ?>
+            <li data-page-id="<?php echo $entry->pageId ?>" data-editable-id="<?php echo $entry->editableId ?>" style="cursor: default;" data-position-index="<?php echo $index ?>">
+                <i class="fa fa-cube"></i> <small><span class="pageBlockCaption" data-original-caption="<?php echo htmlentities($this->page->getEditableById($entry->editableId)->getCaption()) ?>" title="Double click to edit the caption. Press ENTER key after editing to save, else press ESC key to cancel"><?php echo $this->page->getEditableById($entry->editableId)->getCaption() ?></span></small>
+                <div class="pull-right">
+                    <a href="javascript:void(0);" style="color: rgba(255, 255, 255, 0.3);" onclick="CMSPageHandler.duplicateEditable('<?php echo $entry->pageId ?>','<?php echo $entry->editableId ?>', '<?php echo htmlentities($this->page->getEditableById($entry->editableId)->getCaption()) ?>')" title="Click to duplicate this block"><i class="fa fa-copy"></i></a>
+                    <a href="javascript:void(0);" style="color: rgba(255, 255, 255, 0.3);" onclick="CMSPageHandler.deleteEditable('<?php echo $entry->pageId ?>','<?php echo $entry->editableId ?>')" title="Click to delete this block"><i class="fa fa-times-circle"></i></a>
+                </div>
+            </li>
+            <?php endforeach; ?>
+        </ul>
+        <?php endif; ?>
+        <div style="padding-top: 15px;">
+            <a class="btn btn-default" style="width: 100%; background: #32383d; color: #fff; border: none; text-shadow: none;" href="javascript: void(0);" onclick="$('#cms-editable-bar').animate({left: 250});" data-action="add-new-section"><i class="fa fa-plus"></i> Add New Block</a>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function(){
+																			
+        $('#list-cms-page-structure').sortable({
+            update: CMSPageHandler.savePageCreatorEditableArrangement
+        });
+        $('#list-cms-page-structure li').each(function(i, e){
+            var editableId = '#' + $(e).attr('data-editable-id');
+            if($(editableId) && $(editableId).attr('data-cms-editable-silent') == "true")
+                $(e).remove();
+        });
+        $('#list-cms-page-structure li').click(function(){
+           var block = $('div[data-cms-editable="true"][data-editable-id="' + $(this).attr('data-editable-id') + '"]');
+           $('html,body').animate({scrollTop: ($(block).offset().top - $('header').outerHeight())}, 1000);
+        });
+		$('#cms-page-structure-bar').niceScroll();
+        $('.pageBlockCaption').on('dblclick', function(){
+            $(this).get(0).contentEditable = true;
+            $(this).css('border', 'solid 1px #ccc');
+            $(this).focus();
+        });
+        $('.pageBlockCaption').on('keydown', function(event){
+             if(event.keyCode == '13'){
+                $(this).css('border', 'none');   
+                $(this).get(0).contentEditable = false;
+                $('#cms-page-structure-bar').focus();
+                event.preventDefault();
+                var newCaption = $(this).html();
+                if($.trim(newCaption).length == 0){
+                    $(this).html($(this).attr('data-original-caption'));
+                }else{
+                    var containerElement = $(this).closest('li');
+                    CMSPageHandler.updateBlockCaption(
+                        $(containerElement).attr('data-page-id'),
+                        $(containerElement).attr('data-editable-id'),
+                        newCaption,
+                        this
+                    );
+                }
+             }
+             if(event.keyCode == '27'){
+                $(this).css('border', 'none');   
+                $(this).get(0).contentEditable = false;
+                $('#cms-page-structure-bar').focus();
+                event.preventDefault();
+             }
+        });
+    });
+</script>

@@ -1,0 +1,62 @@
+<?php
+
+    namespace jdd;
+    
+    use stdClass;
+    use Exception;
+    
+    final class Ajax extends \MediaTown\Helpers\AjaxHandler{
+        
+        public static function initialize(){
+            new Ajax();
+        }
+        
+        public function __construct(){
+            parent::__construct($this);
+        }
+        
+        /** Do not edit anything above this line **/
+        
+        public function contactHandler(){
+            $response = new stdClass;
+            $response->error = false;
+            $response->success = false;
+            
+            try{
+                $firstName = filter_var(trim($_REQUEST['first_name']), FILTER_SANITIZE_STRING);
+                $phoneNumber = filter_var(trim($_REQUEST['phone_number']), FILTER_SANITIZE_STRING);
+                $emailAddress = trim($_REQUEST['email_address']);
+                $message = filter_var(trim($_REQUEST['message']), FILTER_SANITIZE_STRING);
+                $sendEmail = $_REQUEST['send_email'];
+                
+                if(empty($firstName) || empty($emailAddress) || empty($message))
+                    throw new Exception('Fields marked * are mandatory.');
+                if(!filter_var($emailAddress, FILTER_VALIDATE_EMAIL))
+                    throw new Exception('Invalid email address');
+                
+                $message = \Swift_Message::newInstance()
+                    ->setSubject("JD Development: New contact form submitted")
+                    ->setTo(array('devteam@mediatownmarketing.com'))
+                    ->setBody(
+                        '<html><head><title>Contact</title><head><body>' .
+                        '<p>A new contact form has been submitted. Please find details below:</p>' .
+                        '<ul><li><strong>First Name:</strong> '.$firstName.'</li>' .
+                        '<li><strong>Phone Number:</strong> '.$phoneNumber.'</li>' .
+                        '<li><strong>Email Address:</strong> '.$emailAddress.'</li>' .
+                        '<li><strong>Message:</strong> '.$message.'</li>' .
+                        '<li><strong>Send me link?</strong> '.$sendEmail.'</li></ul>' .
+                        '</body></html>',
+                        'text/html',
+                        'utf-8'
+                    );
+                \MediaTown\Helpers\Mailer::getInstance()->send($message);
+                $response->success = true;
+            }catch(Exception $e){
+                $response->error = true;
+                $response->errorMessage = $e->getMessage();
+            }
+            
+            $this->getResponse()->sendJSON($response);
+        }
+        
+    }

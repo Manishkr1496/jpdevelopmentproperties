@@ -1,0 +1,308 @@
+/*Investor page CSSs*/
+#investor-slider-section{
+    width: 100%;
+}
+.investor-slide-item-box{
+    min-height: 400px;
+}
+#investor-slider-section .carousel-indicators li{
+    background-color: #fff;
+    height: 12px;
+    width: 12px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 4px;
+    margin-right: 4px;
+}
+#investor-slider-section .carousel-indicators .active{
+    width: 20px;
+    height: 20px;
+    background-color: #B28601;
+    border: none;
+}
+#investor-relation-section{
+    width: 100%;
+    padding-top: 40px;
+    padding-bottom: 60px;
+}
+#investor-relation-section .nav-tabs{
+    padding: 0;
+    margin: 0;
+    border: none;
+    text-align: center;
+}
+#investor-relation-section .nav-tabs li{
+    float: none;
+    display: inline-block;
+    vertical-align: middle;
+    padding-left: 6px;
+    padding-right: 6px;
+}
+#investor-relation-section .nav-tabs li a{
+    width: 170px;
+    height: 170px;
+    border: 1px solid #ddd;
+    border-radius: 0;
+    font-size: 16px;
+    color: #333;
+    position: relative;
+}
+#investor-relation-section .nav-tabs li a:hover, #investor-relation-section .nav-tabs li a:active, #investor-relation-section .nav-tabs li a:focus{
+    border: 1px solid #ccc;
+    color: #333;
+}
+#investor-relation-section .nav-tabs > li.active > a, 
+#investor-relation-section .nav-tabs > li.active > a:focus, 
+#investor-relation-section .nav-tabs > li.active > a:hover{
+    border: 2px solid #B28601;
+}
+.tab-item-box{
+    display: block;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 40px;
+}
+.tab-item-box img{
+    margin-bottom: 12px!important;
+}
+.download-our-investor-kit-btn{
+    width: 100%;
+    height: 50px;
+    background-color: #212121;
+    color: #fff;
+    border-radius: 0;
+    padding-top: 12px;
+}
+.download-our-investor-kit-btn:hover, .download-our-investor-kit-btn:active, .download-our-investor-kit-btn:focus{
+    color: #fff;
+}
+.faq-list-box{
+    margin: 0;
+    padding: 0;
+}
+.faq-list-box li{
+    display: block;
+    margin-bottom: 25px;
+}
+.email-us-link-box{
+    width: 100%;
+    min-height: 134px;
+    border-left: 1px solid #ddd;
+    position: relative;
+}
+.email-us-link-btn{
+    width: 270px;
+    height: 50px;
+    background-color: #B08503;
+    font-size: 16px;
+    color: #fff;
+    padding-top: 11px;
+    border-radius: 0;
+    position: absolute;
+    left: 80px;
+    bottom: 40px;
+}
+.email-us-link-btn:hover, .email-us-link-btn:active, .email-us-link-btn:focus{
+    color: #fff;
+}
+.stay-connected-list-box{
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    padding-top: 30px;
+    padding-bottom: 100px;
+}
+.stay-connected-list-box li{
+    display: inline-block;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+.stay-connected-list-box li a{
+    display: block;
+    width: 70px;
+    height: 70px;
+    border: 1px solid #ddd;
+    text-align: center;
+    font-size: 54px;
+    color: #B28603;
+}
+.stay-connected-list-box li a .fa{
+    width: auto;
+}
+.stay-connected-list-box li a:hover, .stay-connected-list-box li a:active, .stay-connected-list-box li a:focus{
+    color: #B28603;
+}
+
+#our-current-project{
+    width: 100%;
+    padding-top: 15px;
+    padding-bottom: 50px;
+}
+.our-project-list-box{
+    margin: 0;
+    padding: 0;
+}
+.our-project-list-box li{
+    display: inline-block;
+    vertical-align: top;
+    width: 32.5%;
+} 
+.our-project-item-box{
+    width: auto;
+    margin: 7px;
+    height: 367px;
+}
+.our-project-item-box .overlay-box{
+    display: block;
+    width: 100%;
+    height: 367px;
+    position: relative;
+}
+.our-project-item-box .overlay-box img{
+    positioN: absolute;
+    left: 0;
+    right: 0;
+    bottom: 35%;
+}
+
+#testimonail-section{
+    width: 100%;
+    padding-top: 50px;
+    padding-bottom: 100px;
+}
+.testimonial-slider-wrapper{
+    width: 100%; 
+    min-height: 190px; 
+    position: relative;
+    margin-top: 10px;
+}
+#testimonial-slider-scrollpane{
+    margin: auto;
+    overflow: hidden;
+    position: relative;
+    width: 100%;   
+}
+.testimonial-slider-wrapper .slider-control{
+    color: #999;
+    font-size: 25px;
+    font-weight: 400;
+    position: absolute;
+    top: 44%;
+    z-index: 5;
+}
+.testimonial-slider-wrapper .slider-control.right{
+    padding-left: 3px;
+    right: -30px;
+}
+.testimonial-slider-wrapper .slider-control.left{
+    left: -30px;
+    padding-right: 3px;
+}
+#testimonial-list-box{
+    margin: 0;
+    padding: 0;
+}
+#testimonial-list-box li{
+    display: inline-block;
+    width: 375px;
+    min-height: 190px;
+    margin-right: 20px;
+}
+.testimonial-item-box{
+    min-height: 190px;
+}
+.testimonial-item-box .desc{
+    line-height: 26px;
+    padding-bottom: 10px;
+}
+
+
+@media(max-width: 767px){
+    #investor-relation-section .nav-tabs li a{
+        width: 80px;
+        height: 110px;
+        font-size: 14px;
+        line-height: 17px;
+    }
+    #investor-relation-section .nav-tabs li a img{
+        width: 35px; 
+    }
+    .tab-item-box{
+        bottom: 6px;
+    }
+    .email-us-link-box{
+        border-left: none;
+        border-top: 1px solid #ddd;
+    }
+    .email-us-link-btn{
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+    }
+    .our-project-list-box li{
+        width: 100%;
+    }
+    .testimonial-slider-wrapper .slider-control.left{
+        left: 0px;
+        top: 15%;
+        display: inline-block;
+        padding: 3px 12px;
+        background: rgba(240,240,240,0.8);
+    }
+    .testimonial-slider-wrapper .slider-control.right{
+        right: 0px;
+        top: 15%;
+        display: inline-block;
+        padding: 3px 12px;
+        background: rgba(240,240,240,0.8);
+    }
+    #testimonial-slider-scrollpane{
+        width: 90%;
+        margin: 0 auto;
+    }
+    #testimonial-list-box li{
+        text-align: center;
+    }
+    .testimonial-item-box{
+        max-width: 250px;
+    }
+    #testimonail-section{
+        padding-top: 0;
+        padding-bottom: 45px;
+    }
+    #investor-relation-section{
+        padding-bottom: 36px;
+    }
+    .stay-connected-list-box li{
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
+@media(min-width: 768px) and (max-width: 990px){ 
+    .testimonial-slider-wrapper .slider-control.left{
+        left: -10px;
+        display: inline-block;
+        padding: 3px 12px;
+        background: rgba(255,255,255,0.8);
+    }
+    .testimonial-slider-wrapper .slider-control.right{
+        right: -10px;
+        display: inline-block;
+        padding: 3px 12px;
+        background: rgba(255,255,255,0.8);
+    }
+    .testimonial-item-box{
+        margin: 0 auto;
+        max-width: 300px;
+        text-align: center;
+    }
+}
+@media(min-width: 991px) and (max-width: 1199px){ 
+    
+}
+@media(min-width: 1200px){ 
+    
+}
+

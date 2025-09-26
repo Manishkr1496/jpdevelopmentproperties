@@ -1,0 +1,79 @@
+<?php
+    use \MediaTown\Frameworks\FrontendEditor\Controls\DataList\Manager;
+?>
+<?php 
+    $caption = $this->getCaption();
+    if(!empty($caption)):
+?>
+<h3 style="margin-top: 0;"><?php echo $caption; ?></h3>
+<?php endif; ?>
+<button class="btn btn-default" type="button" onclick="<?php echo $this->getAddNewControlJS('addNewData') ?>" data-loading-text="<i class='fa fa-cog fa-spin'></i> Please wait..." style="margin-bottom: 15px;">
+    <i class="fa fa-plus"></i> Add New
+</button>
+<?php
+    $entries = $this->getControls();
+    if(count($entries) == 0):
+?>
+<div class="text-center">
+    <span class="label label-info">No entries added yet.</span>
+</div>
+<?php else: ?>
+<style scoped="">
+    #EditorlistControl li{
+        width: 32.9%;
+        display: inline-block;
+        vertical-align: top;
+    }
+    #EditorlistControl li .thumbnail img{
+        display: block;
+        display: block;
+        width: 100%;
+        height: 150px;
+        background-position: top center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+</style>
+<ul style="margin: 0px; padding: 0px; list-style-type: none;" id="EditorlistControl">
+    <?php foreach($entries as $index => $entry): ?>
+        <li>
+            <input type="hidden" name="corder[]" value="<?php echo $entry->getId(); ?>" />
+            <?php
+                $hasImage = false;
+                $hasBackgroundImage = false;
+                $hasHeader = false;
+                foreach($entry->getControls() as $control){
+                    if($control->getName() == Manager::FEATURE_BACKGROUD_IMAGE)
+                        $hasBackgroundImage = true;
+                    if($control->getName() == Manager::FEATURE_IMAGE)
+                        $hasImage = true;
+                    if($control->getName() == Manager::FEATURE_HEADER)
+                        $hasHeader = true;
+                }
+            ?>
+            <div class="thumbnail">
+                <?php if($hasImage): ?>
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" style="background-image: url(<?php echo $entry->getControlByName(Manager::FEATURE_IMAGE)->getFullImage(); ?>);" />
+                <?php elseif($hasBackgroundImage): ?>
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" style="background-image: url(<?php echo $entry->getControlByName(Manager::FEATURE_BACKGROUD_IMAGE)->getFullImage(); ?>)" />
+                <?php endif;?>
+                <?php if($hasHeader): ?>
+                <h4><?php echo $entry->getControlByName(Manager::FEATURE_HEADER)->getValue() ?></h4>
+                <?php endif; ?>
+                <div class="caption">
+                    <button class="btn btn-xs btn-default btn-fill" type="button" data-loading-text="<i class='fa fa-cog fa-spin'></i>" onclick="<?php echo $entry->getEditControlJS() ?>">
+                        <i class="fa fa-edit"></i> Edit
+                    </button>
+                    <button class="btn btn-xs btn-danger btn-fill" type="button" data-loading-text="<i class='fa fa-cog fa-spin'></i>" onclick="<?php echo $entry->getDeleteControlJS() ?>">
+                        <i class="fa fa-times"></i> Delete
+                    </button>
+                </div>
+            </div>
+        </li>
+    <?php endforeach; ?>
+    <div class="clearfix"></div>
+</ul>
+<script>
+   $('#EditorlistControl').sortable();
+</script>
+<?php endif; ?>

@@ -1,0 +1,51 @@
+<!------ CMSControlLink - id: <?php echo $this->id ?>, name: <?php echo $this->name ?> ---------->
+<div class="input-group">
+    <span class="input-group-addon"><tt>Type:&nbsp;&nbsp;&nbsp;</tt></span>
+    <select class="form-control" name="<?php echo $this->name ?>[_linkType]">
+        <option value="url" <?php echo ($this->_linkType == 'url' ? 'selected=""' : '') ?>>Link to URL</option>' .
+        <option value="anchor" <?php echo ($this->_linkType == 'anchor' ? 'selected=""' : '') ?>>Link to an anchor on page</option>' .
+    </select>
+</div>
+<div class="group-control-wrapper linkTypeURL" <?php if($this->_linkType == 'anchor'): ?>style="display: none;"<?php endif; ?>>
+    <div class="input-group">
+        <span class="input-group-addon"><tt>URL:&nbsp;&nbsp;&nbsp;&nbsp;</tt></span>
+        <input type="text" class="form-control" name="<?php echo $this->name ?>[_linkURL]" placeholder="Must start with http:// | https://" value="<?php echo $this->_linkURL ?>" />
+    </div>
+</div>
+<div class="group-control-wrapper linkTypeAnchor"  <?php if($this->_linkType == 'url'): ?>style="display: none;"<?php endif; ?>>
+    <div class="input-group">
+        <span class="input-group-addon"><tt>Anchor:&nbsp;</tt></span>
+        <select class="form-control" name="<?php echo $this->name ?>[_linkAnchor]" data-selected-anchor="<?php echo $this->_linkAnchor ?>"></select>
+    </div>
+</div>
+<div class="group-control-wrapper">
+    <div class="input-group">
+        <span class="input-group-addon"><tt>Caption:</tt></span>
+        <input type="text" class="form-control" name="<?php echo $this->name ?>[_linkCaption]" value="<?php echo $this->_linkCaption ?>" />
+    </div>
+</div>
+<div class="group-control-wrapper">
+    <div class="input-group">
+        <span class="input-group-addon"><tt>Target:&nbsp;</tt></span>
+        <select class="form-control" name="<?php echo $this->name ?>[_linkTarget]">
+            <option value="_self" <?php echo ($this->_linkTarget == '_self' ? 'selected=""' : '') ?>>Open in same tab/window</option>
+            <option value="_blank" <?php echo ($this->_linkTarget == '_blank' ? 'selected=""' : '') ?>>Open in new tab/window</option>
+        </select>
+    </div>
+</div>
+<script>
+    $('[data-anchor]').each(function(i, e){
+        $('select[name="<?php echo $this->name ?>[_linkAnchor]"]').append('<option value="#' + $(e).attr('id') + '">' + $(e).attr('data-anchor') + ' ( Block: ' + $(e).attr('data-block-caption') + ' ) </option>'); 
+    });
+    $('select[name="<?php echo $this->name ?>[_linkAnchor]"]').val($('select[name="<?php echo $this->name ?>[_linkAnchor]"]').attr('data-selected-anchor'));
+    $('select[name="<?php echo $this->name ?>[_linkType]"]').change(function(){
+        console.log($(this).val());
+        if($(this).val() == 'url'){
+            $(this).closest('div.form-group').find('div.linkTypeURL').slideDown();
+            $(this).closest('div.form-group').find('div.linkTypeAnchor').slideUp();
+        }else{
+            $(this).closest('div.form-group').find('div.linkTypeURL').slideUp();
+            $(this).closest('div.form-group').find('div.linkTypeAnchor').slideDown();
+        } 
+    });
+</script>

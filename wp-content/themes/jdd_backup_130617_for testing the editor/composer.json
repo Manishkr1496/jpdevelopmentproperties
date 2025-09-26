@@ -1,0 +1,11 @@
+{
+    "autoload": {
+        "psr-4": {
+            "MediaTown\\": "lib/MediaTown",
+            "jdd\\": "classes/jdd"
+        }
+    },
+    "require": {
+        "swiftmailer/swiftmailer": "^5.4"
+    }
+}

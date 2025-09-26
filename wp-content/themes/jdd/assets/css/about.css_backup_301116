@@ -1,0 +1,269 @@
+/*About Page CSSs*/
+#about-menu-list-section{
+    width: 100%;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    background-color: #ddd;
+}
+#about-menu-list-section.stuck{
+    position: fixed;
+    top: 63px;
+    z-index: 900;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+.about-page-menu-list-box{
+    margin: 0;
+    padding: 0;
+}
+.about-page-menu-list-box li{
+    display: inline-block;
+    padding-right: 20px;
+    vertical-align: middle;
+}
+.about-page-menu-list-box li a{
+    font-size: 16px;
+    color: #858585;
+}
+.about-page-menu-list-box li a:hover, .about-page-menu-list-box li a:active, .about-page-menu-list-box li a:focus{
+    text-decoration: none;
+    color: #000;
+}
+.about-page-menu-list-box li a.active{
+    color: #000;
+}
+
+#about-hero-section{
+    width: 100%;
+}
+.about-hero-section-back{
+    min-height: 250px;
+}
+.about-hero-section-overlay{
+    width: 100%;
+    min-height: 250px;
+    background-color: rgba(255,255,255,0.70);
+}
+.about-hero-section-content-box-wrapper{
+    width: 100%;
+    min-height: 250px;
+    position: relative;
+}
+.about-hero-section-content-box{
+    position: absolute;
+    width: 100%;
+    left: 0;
+    right: 0;
+    bottom: 25%;
+}
+
+#all-about-difference-section{
+    width: 100%;
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+#all-about-difference-section .image-box{
+    /*margin-bottom: 45px;*/
+}
+#all-about-difference-section .desc-box{
+    padding-top: 10px;
+}
+#all-about-difference-section .desc-box ul{
+    padding-left: 32px;
+}
+
+#management-team-section{
+    width: 100%;
+    padding-top: 50px;
+    padding-bottom: 60px;
+}
+.management-team-list-box{
+    margin: 0;
+    padding: 0;
+}
+.management-team-list-box > li{
+    display: inline-block;
+    width: 32.5%;
+    vertical-align: top;
+    margin-bottom: 35px;
+}
+.management-team-item-box{
+    margin: 7px;
+}
+.management-team-item-box .image-box{
+    height: 300px;
+    margin-bottom: 18px;
+}
+.management-team-item-box .title-box{
+    font-size: 18px;
+    color: #333;
+}
+.management-team-item-box .title-box:hover, .management-team-item-box .title-box:active, .management-team-item-box .title-box:focus{
+    color: #B38607;
+    text-decoration: none;
+}
+.management-team-item-box .meta-box{
+    padding-top: 3px;
+}
+.management-team-item-box .social-box{
+    margin: 0;
+    padding: 0;
+    padding-top: 10px;
+    padding-bottom: 15px;
+}
+.management-team-item-box > .social-box > li{
+    display: inline-block;
+    padding-right: 15px;
+}
+.management-team-item-box .social-box li a{
+    font-size: 18px;
+    color: #9299A9;
+}
+.management-team-item-box .social-box li a:hover, 
+.management-team-item-box .social-box li a:active, 
+.management-team-item-box .social-box li a:focus{
+    color: #B38607;
+}
+.management-team-item-box .read-more-link{
+    font-size: 16px;
+    color: #B38608;
+}
+.management-team-item-box .read-more-link:hover,
+.management-team-item-box .read-more-link:active, 
+.management-team-item-box .read-more-link:focus{
+    color: #B38608;
+}
+
+#history-successes-section{
+    width: 100%;
+    padding-top: 0px;
+    padding-bottom: 60px;
+}
+#history-successes-section .desc-box{
+    padding-top: 40px;
+}
+#history-successes-section .list-content-box{
+    margin: 0;
+    padding: 0;
+    padding-left: 25px;
+}
+#history-successes-section .list-content-box li a{
+    font-size: 24px;
+    color: #333;
+    text-decoration: underline;
+}
+#history-successes-section .list-content-box li a:hover, 
+#history-successes-section .list-content-box li a:active, 
+#history-successes-section .list-content-box li a:focus{
+    color: #333;
+} 
+
+#difference-living-section{
+    width: 100%;
+    padding-top: 50px;
+    padding-bottom: 70px;
+}
+#difference-living-section .image-box{
+    margin-bottom: 30px;
+}
+#difference-living-section .desc-box{
+    padding-top: 20px;
+}
+#difference-living-section .list-content-box{
+    margin: 0;
+    padding: 0;
+    padding-left: 20px;
+}
+#difference-living-section .list-content-box li{
+    margin-bottom: 25px;
+}
+.list-content-item-box{
+    padding-left: 6px;
+}
+#employeeDetails .close-window-btn{
+    width: 170px;
+    height: 39px;
+    color: #B38608;
+    border: 1px solid #B38608; 
+    border-radius: 0;
+    background-color: #fff;
+}
+#employeeDetails .close-window-btn:hover, #employeeDetails .close-window-btn:active, #employeeDetails .close-window-btn:focus{
+    color: #B38608;
+}
+#employeeDetails .emplyee-name{
+    font-size: 21px;
+    padding-top: 30px;
+}
+#employeeDetails .desc{
+    line-height: 28px;
+}
+.dialog-social-box{
+    margin: 0;
+    padding: 0;
+    padding-bottom: 40px;
+}
+.dialog-social-box li{
+    display: inline-block;
+    padding-right: 15px;
+}
+.dialog-social-box li a{
+    color: #9299A9;
+    font-size: 18px;
+}
+.dialog-social-box li a:hover, .dialog-social-box li a:active, .dialog-social-box li a:focus{
+    color: #B28507;
+}
+
+
+
+
+
+@media(max-width: 767px){
+    #about-menu-list-section.stuck{
+        top: 48px;
+    } 
+    .about-hero-section-content-box{
+        bottom: 7%;
+    }   
+    #about-menu-list-section{
+        overflow-x: scroll;
+        overflow-y: hidden;
+    }
+    .about-page-menu-list-box{
+        width: 712px;
+    }
+    #management-team-section{
+        padding-top: 0;
+    }
+    #all-about-difference-section{
+        padding-bottom: 45px;
+    }
+    .management-team-list-box > li{
+        width: 100%;
+    }
+    #management-team-section{
+        padding-bottom: 10px;
+    }
+    #history-successes-section .list-content-box li a{
+        font-size: 16px;
+    }
+    #difference-living-section{
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+    #history-successes-section{
+        padding-bottom: 50px;
+    }
+}
+@media(min-width: 768px) and (max-width: 990px){ 
+    #about-menu-list-section.stuck{
+        top: 53px;
+    }
+}
+@media(min-width: 991px) and (max-width: 1199px){ 
+    
+}
+@media(min-width: 1200px){ 
+    
+}
+

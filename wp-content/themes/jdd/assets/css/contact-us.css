@@ -1,0 +1,70 @@
+/*Contact Us Page CSSs*/
+#contact-us-hero-section{
+    width: 100%;
+}
+.contact-us-hero-section-back{
+    min-height: 380px;
+}
+
+#contact-us-form-section{
+    width: 100%;
+    padding-top: 50px;
+    padding-bottom: 150px;
+}
+#contact-us-form-section .heading h2{
+    font-size: 28px;
+    margin: 0;
+    padding: 0;
+}
+.contact-form-submit-btn{
+    width: 230px;
+    height: 42px;
+    background-color: #AF8303;
+    color: #fff;
+    font-size: 16px;
+    padding-top: 6px;
+    margin-top: 8px;
+    border-radius: 0;
+}
+.contact-form-submit-btn:hover, .contact-form-submit-btn:active, .contact-form-submit-btn:focus{
+    color: #fff;
+}
+.contactUsFrm .form-control{
+    border-radius: 0;
+    height: 45px;
+}
+.contactUsFrm .checkbox.checked .second-icon, .contactUsFrm  .radio.checked .second-icon{
+    color: #333;
+}
+
+
+
+@media(max-width: 767px){
+    #contact-us-form-section .heading h2{
+        font-size: 22px;
+    }
+    .required-field{
+        font-size: 13px;   
+    }    
+    .contactUsFrm .checkbox, .contactUsFrm.radio{
+        font-size: 13px;
+    }
+    #contact-us-form-section{
+        padding-bottom: 40px;
+    }
+}
+@media(min-width: 768px) and (max-width: 990px){ 
+    #contact-us-form-section .heading h2{
+        font-size: 22px;
+    }
+    #contact-us-form-section{
+        padding-bottom: 50px;
+    }
+}
+@media(min-width: 991px) and (max-width: 1199px){ 
+   
+}
+@media(min-width: 1200px){ 
+    
+}
+

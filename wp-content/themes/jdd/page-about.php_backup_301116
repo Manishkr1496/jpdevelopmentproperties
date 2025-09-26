@@ -1,0 +1,728 @@
+<?php
+    use \MediaTown\Frameworks\FrontendEditor\Anonpage;
+    use \MediaTown\Frameworks\FrontendEditor\AnonEditable;
+    get_header();
+    
+    AnonPage::initialize('AboutPage', 'AboutPage');
+    $pageInstance = AnonPage::get('AboutPage');
+?>
+
+<div class="body">
+    <section id="about-menu-list-section">
+        <div class="container">
+            <ul class="about-page-menu-list-box">
+                <li>
+                    <a href="javascript:void(0);" onclick='$("html, body").animate({ scrollTop: $("#all-about-difference-section").offset().top -240}, 1000); activeSection(this);' class="fontWeightRobotoLight active">All About the Difference</a>
+                </li>
+                <li>
+                    <a href="javascript:void(0);" onclick='$("html, body").animate({ scrollTop: $("#management-team-section").offset().top -140}, 1000); activeSection(this)' class="fontWeightRobotoLight">Management Team</a>
+                </li>
+                <li>
+                    <a href="javascript:void(0);" onclick='$("html, body").animate({ scrollTop: $("#history-successes-section").offset().top -140}, 1000); activeSection(this)' class="fontWeightRobotoLight">A History of Successes</a>
+                </li>
+                <li>
+                    <a href="javascript:void(0);" onclick='$("html, body").animate({ scrollTop: $("#difference-living-section").offset().top -140}, 1000); activeSection(this)' class="fontWeightRobotoLight">A Difference in Living</a>
+                </li>
+            </ul>
+        </div>
+    </section>
+    <!-- End of <section id="about-menu-list-section"> -->
+    
+    <?php AnonEditable::initialize("AboutHeroSection", $pageInstance, function($editor){
+        //Adding controls
+        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\ImageUploader("BackgroundImage"))->setCaption("Background Image:");
+        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\Textarea("Heading"))->setCaption("Heading:")
+            ->setValue('About JD Development Group');
+        $editor->getControlByName("Heading")->registerFilter(new \jdd\Editor\Filters\FontFilter());        
+        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\StandardEditor("Content"))->setCaption("Content:")
+            ->setValue('Focused on creating "A Different Way of Living," JD Development Group is a highly regarded Canadian development and property management company. Known primarily for innovative and affordable high-rise student accommodation, JD\'s long-term outlook is led by a vision and focused on opportunity.');
+        $editor->getControlByName("Content")->registerFilter(new \jdd\Editor\Filters\FontFilter());
+        
+        $editor->setEditorFooterCode(\jdd\Editor\Filters\FontFilter::filterHelp());
+    })->renderEditable(function($editor){ 
+        $backgroundImage = $editor->getControlByName("BackgroundImage")->getFullImage();    
+    ?>
+    <section id="about-hero-section">
+        <div class="about-hero-section-back setBackground" style="background-image: url(<?php echo (empty($backgroundImage) ? 'assets/images/about/about-hero-section-back.jpg' : $backgroundImage) ?>);">
+            <div class="about-hero-section-overlay">
+                <div class="container">
+                    <div class="about-hero-section-content-box-wrapper">
+                        <div class="about-hero-section-content-box">
+                            <div style="max-width: 774px; margin: 0 auto;">
+                                <div class="sectionHeading text-center">
+                                    <h1 class="fontWeightRobotoLight color212121">
+                                        <?php echo $editor->getControlByName('Heading')->getValue(); ?>
+                                    </h1>
+                                </div>
+                                <br />
+                                <div class="fontWeightRobotoLight color000 text-center">
+                                    <?php echo $editor->getControlByName('Content')->getValue(); ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>            
+            </div>
+        </div>
+    </section>
+    <?php }) ?>
+    <!-- End of <section id="about-hero-section"> -->
+    
+    <section id="all-about-difference-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6">
+                    <?php AnonEditable::initialize("AboutBlockContent1", $pageInstance, function($editor){
+                        //Adding controls
+                        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\ImageUploader("Image"))->setCaption("Image:");
+                        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\StandardEditor("Content"))->setCaption("Content:")
+                            ->setValue('
+                                "Consideration" is an awareness of self within a broader context. It means including many points of view in our decision-making processes. JD is different because we are considerate of the needs of others.
+                                Our capability is built on vision and experience. And our strength is built on our ability to work efficiently and diligently to deliver affordable quality products. 
+                            ');
+                        $editor->getControlByName("Content")->registerFilter(new \jdd\Editor\Filters\FontFilter());
+                        
+                        $editor->setEditorFooterCode(\jdd\Editor\Filters\FontFilter::filterHelp());
+                    })->renderEditable(function($editor){ 
+                        $image = $editor->getControlByName("Image")->getFullImage();    
+                    ?>
+                    <div>
+                        <div class="image-box">
+                            <img src="<?php echo (empty($image) ? 'assets/images/about/difference-item1.jpg' : $image) ?>" alt="" class="img-responsive" />
+                        </div>
+                        <div class="desc-box fontWeightRobotoLight color333 fsize16">
+                            <?php echo $editor->getControlByName('Content')->getValue(); ?>                            
+                        </div>
+                        <div class="visible-xs"><br /><br /></div>
+                    </div>
+                    <?php }); ?>
+                </div>
+                <div class="col-sm-6">
+                    <?php AnonEditable::initialize("AboutBlockContent2", $pageInstance, function($editor){
+                        //Adding controls
+                        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\ImageUploader("Image"))->setCaption("Image:");
+                        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\StandardEditor("Content"))->setCaption("Content:")
+                            ->setValue('
+                                <br />
+                                JD Development Group makes things different through every aspect of development - from the acquisition of land, architectural design and construction, to project financing, marketing, leasing and property management. Our expertise has allowed us to streamline the building process and deliver projects on time and on budget. Our strengths rest in advanced design and construction, while our "hands-on" approach and attention to detail allows for a high level of quality in construction and unparalleled customer service.
+                                <br /><br />
+                                JD\'s success is based on our ability to carefully and strategically convert our land base to residential and commercial zoned property. Our philosophy is to carefully consider all factors and maximize potential for the businesses and families we ultimately serve. Through a mutual respect for our clients, we create communities that they are proud to call their own. 
+                            ');
+                        $editor->getControlByName("Content")->registerFilter(new \jdd\Editor\Filters\FontFilter());
+                        
+                        $editor->setEditorFooterCode(\jdd\Editor\Filters\FontFilter::filterHelp());
+                    })->renderEditable(function($editor){ 
+                        $image = $editor->getControlByName("Image")->getFullImage();    
+                    ?>
+                    <div>
+                    <div class="image-box">
+                        <img src="<?php echo (empty($image) ? 'assets/images/about/difference-item2.jpg' : $image); ?>" alt="" class="img-responsive" />
+                    </div>
+                    <div class="desc-box fontWeightRobotoLight color333 fsize16">
+                        <?php echo $editor->getControlByName('Content')->getValue(); ?>                                             
+                    </div>
+                    <?php }); ?>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End of <section id="all-about-difference-section"> -->
+    
+    <?php AnonEditable::initialize("ManagementTeamSection", $pageInstance, function($editor){
+        //Adding controls
+        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\Textarea("Heading"))->setCaption("Heading:")
+            ->setValue('Our Management Team')->registerFilter(new \jdd\Editor\Filters\FontFilter());
+        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\StandardEditor("Content"))->setCaption("Content:")
+            ->setValue('
+                JD Development Group makes things different through every aspect of development - from the acquisition of land, architectural design and construction, to project financing, marketing, leasing and property management. 
+            ');
+        $editor->getControlByName("Content")->registerFilter(new \jdd\Editor\Filters\FontFilter());
+        
+        $editor->setEditorFooterCode(\jdd\Editor\Filters\FontFilter::filterHelp());
+    })->renderEditable(function($editor){
+    ?>
+    <section id="management-team-section">
+        <div class="container">
+            <div class="sectionHeading text-center">
+                <h1 class="fontWeightRobotoLight color212121">
+                    <?php echo $editor->getControlByName('Heading')->getValue(); ?>
+                </h1>
+            </div>
+            <br />
+            <div style="max-width: 670px; margin: 0 auto;" class="fsize16 color333 text-center">
+                 <?php echo $editor->getControlByName('Content')->getValue(); ?>
+            </div>
+            <br /><br />
+            <ul class="management-team-list-box">
+                <li>
+                    <div class="management-team-item-box">
+                        <a href="javascript:void(0);" onclick="employeeDetailsFunc();">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="setBackground img-responsive image-box" style="background-image: url(assets/images/about/management-team-item.jpg);" />
+                        </a>
+                        <a href="javascript:void(0);" onclick="employeeDetailsFunc();" class="title-box fontWeightRobotoLight">
+                            Employee Name
+                        </a>
+                        <div class="meta-box fontWeightRobotoNormal fsize12 color666">
+                            PT, M.Phty.(Manip), Cred MDT, FCAMT, PhD.
+                        </div>
+                        <ul class="social-box">
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-facebook"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-twitter"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-linkedin"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-google-plus"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-envelope"></i>
+                                </a>
+                            </li>
+                        </ul>
+                        <a href="javascript:void(0);" onclick="employeeDetailsFunc();" class="fontWeightRobotoLight read-more-link">Read More</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="management-team-item-box">
+                        <a href="#">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="setBackground img-responsive image-box" style="background-image: url(assets/images/about/management-team-item.jpg);" />
+                        </a>
+                        <a href="#" class="title-box fontWeightRobotoLight">
+                            Employee Name
+                        </a>
+                        <div class="meta-box fontWeightRobotoNormal fsize12 color666">
+                            PT, M.Phty.(Manip), Cred MDT, FCAMT, PhD.
+                        </div>
+                        <ul class="social-box">
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-facebook"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-twitter"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-linkedin"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-google-plus"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-envelope"></i>
+                                </a>
+                            </li>
+                        </ul>
+                        <a href="#" class="fontWeightRobotoLight read-more-link">Read More</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="management-team-item-box">
+                        <a href="#">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="setBackground img-responsive image-box" style="background-image: url(assets/images/about/management-team-item.jpg);" />
+                        </a>
+                        <a href="#" class="title-box fontWeightRobotoLight">
+                            Employee Name
+                        </a>
+                        <div class="meta-box fontWeightRobotoNormal fsize12 color666">
+                            PT, M.Phty.(Manip), Cred MDT, FCAMT, PhD.
+                        </div>
+                        <ul class="social-box">
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-facebook"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-twitter"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-linkedin"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-google-plus"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-envelope"></i>
+                                </a>
+                            </li>
+                        </ul>
+                        <a href="#" class="fontWeightRobotoLight read-more-link">Read More</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="management-team-item-box">
+                        <a href="#">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="setBackground img-responsive image-box" style="background-image: url(assets/images/about/management-team-item.jpg);" />
+                        </a>
+                        <a href="#" class="title-box fontWeightRobotoLight">
+                            Employee Name
+                        </a>
+                        <div class="meta-box fontWeightRobotoNormal fsize12 color666">
+                            PT, M.Phty.(Manip), Cred MDT, FCAMT, PhD.
+                        </div>
+                        <ul class="social-box">
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-facebook"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-twitter"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-linkedin"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-google-plus"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-envelope"></i>
+                                </a>
+                            </li>
+                        </ul>
+                        <a href="#" class="fontWeightRobotoLight read-more-link">Read More</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="management-team-item-box">
+                        <a href="#">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="setBackground img-responsive image-box" style="background-image: url(assets/images/about/management-team-item.jpg);" />
+                        </a>
+                        <a href="#" class="title-box fontWeightRobotoLight">
+                            Employee Name
+                        </a>
+                        <div class="meta-box fontWeightRobotoNormal fsize12 color666">
+                            PT, M.Phty.(Manip), Cred MDT, FCAMT, PhD.
+                        </div>
+                        <ul class="social-box">
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-facebook"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-twitter"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-linkedin"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-google-plus"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-envelope"></i>
+                                </a>
+                            </li>
+                        </ul>
+                        <a href="#" class="fontWeightRobotoLight read-more-link">Read More</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="management-team-item-box">
+                        <a href="#">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="setBackground img-responsive image-box" style="background-image: url(assets/images/about/management-team-item.jpg);" />
+                        </a>
+                        <a href="#" class="title-box fontWeightRobotoLight">
+                            Employee Name
+                        </a>
+                        <div class="meta-box fontWeightRobotoNormal fsize12 color666">
+                            PT, M.Phty.(Manip), Cred MDT, FCAMT, PhD.
+                        </div>
+                        <ul class="social-box">
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-facebook"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-twitter"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-linkedin"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-google-plus"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-envelope"></i>
+                                </a>
+                            </li>
+                        </ul>
+                        <a href="#" class="fontWeightRobotoLight read-more-link">Read More</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="management-team-item-box">
+                        <a href="#">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="setBackground img-responsive image-box" style="background-image: url(assets/images/about/management-team-item.jpg);" />
+                        </a>
+                        <a href="#" class="title-box fontWeightRobotoLight">
+                            Employee Name
+                        </a>
+                        <div class="meta-box fontWeightRobotoNormal fsize12 color666">
+                            PT, M.Phty.(Manip), Cred MDT, FCAMT, PhD.
+                        </div>
+                        <ul class="social-box">
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-facebook"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-twitter"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-linkedin"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-google-plus"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-envelope"></i>
+                                </a>
+                            </li>
+                        </ul>
+                        <a href="#" class="fontWeightRobotoLight read-more-link">Read More</a>
+                    </div>
+                </li>
+                <li>
+                    <div class="management-team-item-box">
+                        <a href="#">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="setBackground img-responsive image-box" style="background-image: url(assets/images/about/management-team-item.jpg);" />
+                        </a>
+                        <a href="#" class="title-box fontWeightRobotoLight">
+                            Employee Name
+                        </a>
+                        <div class="meta-box fontWeightRobotoNormal fsize12 color666">
+                            PT, M.Phty.(Manip), Cred MDT, FCAMT, PhD.
+                        </div>
+                        <ul class="social-box">
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-facebook"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-twitter"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-linkedin"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-google-plus"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-envelope"></i>
+                                </a>
+                            </li>
+                        </ul>
+                        <a href="#" class="fontWeightRobotoLight read-more-link">Read More</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+    <?php }); ?>
+    <!-- End of <section id="management-team-section"> -->
+    
+    <section id="history-successes-section">
+        <div class="container">
+            <div class="col-sm-6">
+                <?php AnonEditable::initialize("HistorySuccesses", $pageInstance, function($editor){
+                    //Adding controls
+                    $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\ImageUploader("Image"))->setCaption("Image:");
+                    $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\Textarea("Heading"))->setCaption("Heading:")
+                        ->setValue('A History of Successes');
+                    $editor->getControlByName("Heading")->registerFilter(new \jdd\Editor\Filters\FontFilter());
+                    $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\StandardEditor("Content"))->setCaption("Content:")
+                        ->setValue('
+                            JD Development Group was incorporated in Canada in 2010, with its head office located in the Markham, Ontario.
+                            <br /><br />
+                            For our first projects in Canada, JD saw the opportunity to make a difference in the demand for, and lack of supply of student accommodation across the country. Our plan was to do it right and to create a lasting investment. We have focused first on the Kitchener-Waterloo region for our initial development efforts. The decision grew from the strength of the region\'s employment levels and projected growth, arising from industrial activity and projected increases in post secondary student numbers. We also noted a low supply of student accommodation in the market. The decision to specialize in student accommodation was reinforced by anticipated municipal policy changes relative to that market. 
+                            <br /><br />
+                            We then acquired properties, requisite regulatory approvals and funds to commence construction on the first phase of its long-term plan. It included the construction of two high quality student apartment properties which now provide accommodation for a total of 795 students. 
+                        ');
+                    $editor->getControlByName("Content")->registerFilter(new \jdd\Editor\Filters\FontFilter());
+                    
+                    $editor->setEditorFooterCode(\jdd\Editor\Filters\FontFilter::filterHelp());
+                })->renderEditable(function($editor){ 
+                    $image = $editor->getControlByName("Image")->getFullImage();    
+                ?>
+                <div>
+                    <div class="sectionHeading">
+                        <h1 class="fontWeightRobotoLight color212121">
+                            <?php echo $editor->getControlByName('Heading')->getValue(); ?>
+                        </h1>
+                    </div>
+                    <br />
+                    <div class="image-box">
+                        <img src="<?php echo (empty($image) ? 'assets/images/about/history-successes-item1.jpg' : $image) ?>" alt="" class="img-responsive" />
+                    </div>
+                    <div class="desc-box fontWeightRobotoLight color333 fsize16">
+                        <?php echo $editor->getControlByName('Content')->getValue(); ?>
+                    </div>
+                    <div class="visible-xs"><br /><br /></div>
+                </div>
+                <?php }); ?>
+            </div>
+            <div class="col-sm-6">  
+                <?php AnonEditable::initialize("CommunitySupport", $pageInstance, function($editor){
+                    //Adding controls
+                    $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\ImageUploader("Image"))->setCaption("Image:");
+                    $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\Textarea("Heading"))->setCaption("Heading:")
+                        ->setValue('Community Support');
+                    $editor->getControlByName("Heading")->registerFilter(new \jdd\Editor\Filters\FontFilter());
+                    $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\StandardEditor("Content"))->setCaption("Content:")
+                        ->setValue('
+                            JD Development Group is pleased to support worthy causes within the communities in which we operate. We invite you to look at the work they do and to consider how you might help too. 
+                        ');
+                    $editor->getControlByName("Content")->registerFilter(new \jdd\Editor\Filters\FontFilter());
+                    
+                    $editor->setEditorFooterCode(\jdd\Editor\Filters\FontFilter::filterHelp());
+                })->renderEditable(function($editor){ 
+                    $image = $editor->getControlByName("Image")->getFullImage();    
+                ?>
+                <div>
+                    <div class="sectionHeading">
+                        <h1 class="fontWeightRobotoLight color212121">
+                            <?php echo $editor->getControlByName('Heading')->getValue(); ?>
+                        </h1>
+                    </div>
+                    <br />
+                    <div class="image-box">
+                        <img src="<?php echo (empty($image) ? 'assets/images/about/history-successes-item2.jpg': $image) ?>" alt="" class="img-responsive" />
+                    </div>
+                    <div class="desc-box fontWeightRobotoLight color333 fsize16">
+                        <?php echo $editor->getControlByName('Content')->getValue(); ?>
+                    </div>
+                </div>
+                <?php }); ?>
+            </div>
+        </div>
+    </section>
+    <!-- End of <section id="history-successes-section"> -->
+    
+    <section id="difference-living-section">
+        <div class="container">
+            <div class="sectionHeading text-center">
+                <h1 class="fontWeightRobotoLight color212121">
+                    A Difference in Living
+                </h1>
+            </div>
+            <br /><br />
+            <div class="row">
+                <div class="col-md-6">
+                    <?php AnonEditable::initialize("DifferentLivingBlock1", $pageInstance, function($editor){
+                        //Adding controls
+                         $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\Textarea("Heading"))->setCaption("Heading:")
+                            ->setValue('Rez-One: A Brand Apartt');
+                        $editor->getControlByName("Heading")->registerFilter(new \jdd\Editor\Filters\FontFilter());
+                        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\ImageUploader("Image"))->setCaption("Image:");                       
+                        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\StandardEditor("Content"))->setCaption("Content:")
+                            ->setValue("
+                                With the completion of our first student apartments in Waterloo, JD recognized the need to create a brand that would appeal to the target audience of the properties - students, their parents and investors. The positioning and communications of all JD's student apartment developments and property management are now marketed and managed under this umbrella.
+                                <br /><br />
+                                With accommodations that are safe, secure, connected and comfortable - the Rez-One brand believes that students who live well, do well. And that there is a direct relationship between key factors of a student's living situation, and his or her likelihood of success.
+                                <br /><br />
+                                As well, Rez-One takes student safety and security most seriously. Our residences include a range of features to protect our tenants.
+                                <br /><br />
+                                Students and parents keep up with Rez-One living and benefit from information and programs through the Rez-One website and blog.
+                            ");
+                        $editor->getControlByName("Content")->registerFilter(new \jdd\Editor\Filters\FontFilter());
+                        
+                        $editor->setEditorFooterCode(\jdd\Editor\Filters\FontFilter::filterHelp());
+                    })->renderEditable(function($editor){ 
+                        $image = $editor->getControlByName("Image")->getFullImage();    
+                    ?>
+                    <div>
+                        <div class="image-box">
+                            <img src="<?php echo (empty($image) ? 'assets/images/about/difference-living-img1.jpg' : $image) ?>" alt="" class="img-responsive" /> 
+                        </div>
+                        <div class="sectionHeading">
+                            <h2 class="fontWeightRobotoNormal color333">
+                                <?php echo $editor->getControlByName('Heading')->getValue(); ?>
+                            </h2>
+                        </div>
+                        <div class="fontWeightRobotoLight color333 fsize16 desc-box">
+                            <?php echo $editor->getControlByName('Content')->getValue(); ?>
+                        </div>
+                        <div class="visible-xs visible-sm"><br /><br /></div>
+                    </div>
+                    <?php }); ?>
+                </div>
+                <div class="col-md-6">
+                    <?php AnonEditable::initialize("DifferentLivingBlock2", $pageInstance, function($editor){
+                        //Adding controls
+                         $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\Textarea("Heading"))->setCaption("Heading:")
+                            ->setValue('The factors:');
+                        $editor->getControlByName("Heading")->registerFilter(new \jdd\Editor\Filters\FontFilter());
+                        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\ImageUploader("Image"))->setCaption("Image:");                       
+                        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\StandardEditor("Content"))->setCaption("Content:");
+                        $editor->getControlByName("Content")->registerFilter(new \jdd\Editor\Filters\FontFilter());
+                        
+                        $editor->setEditorFooterCode(\jdd\Editor\Filters\FontFilter::filterHelp());
+                    })->renderEditable(function($editor){ 
+                        $image = $editor->getControlByName("Image")->getFullImage();    
+                    ?>
+                    <div>
+                        <div class="image-box">
+                            <img src="<?php echo (empty($image) ? 'assets/images/about/difference-living-img2.jpg' : $image); ?>" alt="" class="img-responsive" /> 
+                        </div>
+                        <div class="sectionHeading">
+                            <h2 class="fontWeightRobotoNormal color333">
+                                <?php echo $editor->getControlByName('Heading')->getValue(); ?>
+                            </h2>
+                        </div>
+                        <div class="fontWeightRobotoLight color333 fsize16 desc-box">
+                            <?php echo $editor->getControlByName('Content')->getValue(); ?>
+                        </div>
+                        <div class="visible-xs"><br /><br /></div>
+                    </div>
+                    <?php }); ?>
+                </div>
+            </div> 
+        </div>
+    </section>
+    <!-- End of <section id="difference-living-section"> -->
+</div>
+<div class="modal fade" id="employeeDetails" tabindex="-1" role="dialog"  aria-hidden="true" style="background-color: rgba(255,255,255,0.92);">
+    <div class="modal-dialog" style="max-width: 550px;">
+        <div class="modal-content" style="max-width: 568px; margin: 0 auto; box-shadow: none; border: none;;">
+            <div class="modal-body">
+                <img alt="" src="assets/images/about/employee-details-dialog-img.jpg" class="img-responsive" />
+                <br />
+                <div class="emplyee-name fontWeightRalewayRegular color333">
+                    Employee Name
+                </div>
+                <div class="employee-meta fontWeightRalewayLight fsize12 color666">PT, ATRI</div>
+                <br />
+                <div class="fontWeightRalewayRegular color333 desc">
+                    Alessandro Rosatelli has been practicing in the area of orthopaedics since 1996. He graduated from the University of Toronto with degrees in both Human Biology (92) and Physical Therapy (96). He completed his clinical Masters in Manual and Manipulative Physiotherapy from the University of Queensland in Australia in 2000. He is credentialed with the McKenzie Institute International and is a Fellow of the Canadian Academy of Manipulative Therapists (FCAMT). He has been involved in post-graduate education, teaching advanced manual therapy courses on a diverse spectrum of topics. Alessandro has a special interest in the assessment and treatment of the lower extremity dysfunctions, particularly the foot and ankle region. He is also keenly interested in the assessment and treatment and disorders affecting the spine. He recently completed his PhD in the Department of Surgery, Division of Anatomy at the University of Toronto. His current research interests being the development of an accurate and complete three dimensional (3D) computer model of the muscles of the lower back.
+                </div>
+                <br /><br /><br />
+                <ul class="dialog-social-box">
+                    <li>
+                        <a href="#">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fa fa-google-plus"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fa fa-envelope"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <br /><br />
+            <div class="text-center">
+                <button  class="btn close-window-btn"  data-dismiss="modal" aria-hidden="true">Close Window</button>
+            </div>
+            <br /><br /><br />
+        </div>
+    </div>
+</div>
+
+<?php add_action('wp_footer', function(){ ?>
+<script>
+    //About page sub Menu section
+    function activeSection(e){
+        $('.about-page-menu-list-box li').each(function() {
+           $('.about-page-menu-list-box li a').removeClass('active') 
+        });
+        $(e).addClass('active');
+    }
+    
+    $(window).scroll(function(){
+        if($(window).scrollTop() > 50){
+            $('#about-menu-list-section').addClass('stuck');
+               
+        }else if($(window).scrollTop() <= 50){
+            $('#about-menu-list-section').removeClass('stuck');
+        }
+    });
+    
+    function employeeDetailsFunc(){
+        $('#employeeDetails').modal('show');
+    }
+</script>
+<?php }); ?>
+
+<?php get_footer(); ?>

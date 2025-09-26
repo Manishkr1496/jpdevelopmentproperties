@@ -1,0 +1,119 @@
+<?php 
+    add_action('wp_head', function(){
+        echo '<link rel="stylesheet" type="text/css" href="assets/css/investor-package.css" />';
+    });    
+    get_header();
+?>
+<div class="body">
+    <section id="investor-package-hero-section">
+        <div class="investor-package-hero-section-back setBackground" style="background-image: url(assets/images/investor-package/investor-package-hero-section-back.jpg);">
+                               
+        </div>
+    </section>
+    <!-- End of <section id="gen-page-hero-section"> -->
+    
+    <section id="request-investor-package-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="request-more-info-box">
+                        <div class="sectionHeading">
+                            <h1 class="fontWeightRobotoLight color212121">
+                                Request More Info...
+                            </h1>
+                        </div>
+                        <br />
+                        <div class="desc fontWeightRobotoLight color333">
+                            JD actively seeks partnership with investors and developers in the pursuit of our long-term vision. Our goal is to work with people who share our approach and support our vision. We have a track record for working well with our partners, and for providing them with the results aimed for at the outset of the projects they take on with us.
+                            <br /><br />
+                            We offer the strength of our vision, experience and capabilities. We make good use of the technical and financial strength that our partners bring us. It's how we ensure all our relationships work to our mutual benefit.
+                        </div>
+                    </div>
+                    <div class="sectionHeading">
+                        <h2 class="fontWeightRobotoLight color212121">
+                            Our Projects...
+                        </h2>
+                    </div>
+                    <br />
+                    <ul class="our-project-list-box">
+                        <li>
+                            <div class="our-project-item-box">
+                                <img src="assets/images/investor-package/our-project-img1.jpg" alt="" class="img-responsive" />
+                            </div>
+                        </li>
+                        <li>
+                            <div class="our-project-item-box">
+                                <img src="assets/images/investor-package/our-project-img2.jpg" alt="" class="img-responsive" />
+                            </div>
+                        </li>
+                        <li>
+                            <div class="our-project-item-box">
+                                <img src="assets/images/investor-package/our-project-img3.jpg" alt="" class="img-responsive" />
+                            </div>
+                        </li>
+                        <li>
+                            <div class="our-project-item-box">
+                                <img src="assets/images/investor-package/our-project-img4.jpg" alt="" class="img-responsive" />
+                            </div>
+                        </li>
+                        <li>
+                            <div class="our-project-item-box">
+                                <img src="assets/images/investor-package/our-project-img5.jpg" alt="" class="img-responsive" />
+                            </div>
+                        </li>
+                        <li>
+                            <div class="our-project-item-box">
+                                <img src="assets/images/investor-package/our-project-img6.jpg" alt="" class="img-responsive" />
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-sm-6">
+                    <div class="request-investor-form-wrapper">
+                        <div style="max-width: 370px; margin: 0 auto;">
+                            <div class="sectionHeading" style="padding-top: 25px;">
+                                <h2 class="fontWeightRobotoSemiBold color000 fontItalics">
+                                    Request Investor Package
+                                </h2>
+                                <h3 class="fontWeightRobotoLight color333" style="padding: 12px 0;">
+                                    Sign Up to Receive Email Updates About our Latest Developments, News and Promotions!
+                                </h3>
+                            </div>
+                            <form class="investorRequestFrm fontWeightRobotoLight" method="post">
+                                <div class="form-group">
+                                    <input type="text" name="first_name" required="" placeholder="First Name *" class="form-control" />
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" name="last_name" placeholder="Last Name" class="form-control" />
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" name="email" required="" placeholder="Email *" class="form-control" />
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" name="phone_number" required="" placeholder="Phone Number *" class="form-control" />
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" name="company_name" placeholder="Company Name" class="form-control" />
+                                </div>
+                                <div class="form-group">
+                                    <textarea name="comments" placeholder="Comments..." class="form-control" style="height: 179px; width: 100%;"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" class="btn fontWeightRobotoLight request-investor-form-submit-btn"><img src="assets/images/investor-package/icon-pdf.png" alt="" /> Request Info</button>
+                                </div>
+                                <div class="fontWeightRobotoLight color333 fsize12">
+                                    * We respect your <a href="#" style="color: #333;">privacy!</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End of <section id="request-investor-package-section"> -->
+    
+</div>
+<!-- End of <div class="body"> -->
+
+<?php get_footer(); ?>
